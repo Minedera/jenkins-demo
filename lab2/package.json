@@ -1,0 +1,20 @@
+{
+  "name": "test-actions-lab2",
+  "version": "1.0.0",
+  "description": "Лабораторная работа №2: введение в GitHub Actions (вариант 12)",
+  "main": "src/sum.js",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "lint": "eslint src tests",
+    "build": "webpack --mode production"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "html-webpack-plugin": "^5.6.8",
+    "jest": "^29.7.0",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^5.1.4"
+  }
+}

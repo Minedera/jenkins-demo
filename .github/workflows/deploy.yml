@@ -1,0 +1,82 @@
+# Часть 4. CI/CD: тесты -> сборка -> публикация на GitHub Pages (ветка gh-pages).
+# Деплой выполняется только после слияния PR (push) в основную ветку
+# работы («лабораторная-2») или в main, и только если тесты прошли.
+name: CI/CD to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - лабораторная-2
+  pull_request:
+    branches:
+      - main
+      - лабораторная-2
+
+defaults:
+  run:
+    working-directory: lab2
+
+jobs:
+  test:
+    name: Lint and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: lab2/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+  build:
+    name: Build
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: lab2/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: lab2/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    # На pull request только тестируем и собираем, публикуем только после слияния.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    steps:
+      - name: Download build output
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+
+      - name: Publish to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          commit_message: 'Deploy ${{ github.sha }}'
+
+      - name: Print site URL
+        run: echo "Сайт: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> "$GITHUB_STEP_SUMMARY"
+        working-directory: .
