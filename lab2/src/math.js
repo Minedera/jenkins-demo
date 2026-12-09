@@ -18,4 +18,9 @@ function sumTo(n) {
   return total;
 }
 
-module.exports = { sum, multiply, sumTo };
+// Часть 2, шаг 5: ещё одна простая функция для проверки workflow на pull request.
+function subtract(a, b) {
+  return a - b;
+}
+
+module.exports = { sum, multiply, sumTo, subtract };
