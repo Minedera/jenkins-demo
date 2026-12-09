@@ -1,0 +1,27 @@
+# Jenkins + тестовый SMTP-сервер Mailpit (для проверки email-уведомлений)
+services:
+  jenkins:
+    build: ./jenkins
+    image: jenkins/jenkins:lts-with-nodejs
+    container_name: jenkins-master
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    networks: [jenkins]
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: mailpit
+    ports:
+      - "8025:8025"   # веб-интерфейс почтового ящика: http://localhost:8025
+      - "1025:1025"   # SMTP
+    networks: [jenkins]
+
+volumes:
+  jenkins_home:
+
+networks:
+  jenkins:
+    name: jenkins

@@ -1,0 +1,11 @@
+# Базовые плагины для Pipeline из SCM
+workflow-aggregator
+git
+timestamper
+# Задание на «4»: визуализация и отчёты
+blueocean
+dashboard-view
+junit
+# Задание на «5»: email-уведомления
+email-ext
+mailer
