@@ -78,5 +78,6 @@ jobs:
           commit_message: 'Deploy ${{ github.sha }}'
 
       - name: Print site URL
-        run: echo "Сайт: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Сайт: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> "$GITHUB_STEP_SUMMARY"
         working-directory: .
