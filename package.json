@@ -1,0 +1,24 @@
+{
+  "name": "jenkins-demo",
+  "version": "1.0.0",
+  "description": "Lab 7: Jenkins CI/CD pipeline for a simple web app",
+  "main": "app.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test test/app.test.js",
+    "build": "node -e \"require('./app'); console.log('Build OK')\"",
+    "test:ci": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reports/junit.xml test/app.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
